@@ -4,7 +4,7 @@ from redis.exceptions import RedisError
 from app import config
 
 log = logging.getLogger("router.cache")
-r = redis.from_url(config.REDIS_URL)
+r = redis.from_url(config.REDIS_URL, socket_connect_timeout=0.5, socket_timeout=0.5)
 
 def normalize(prompt: str) -> str:
     text = " ".join(prompt.split())
