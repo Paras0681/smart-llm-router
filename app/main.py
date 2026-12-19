@@ -35,6 +35,7 @@ async def lifespan(app):
     yield
     await pool.close()
 
+
 app = FastAPI(lifespan=lifespan)
 
 class ChatIn(BaseModel):
