@@ -27,5 +27,3 @@ A FastAPI service that sends each prompt to a small or large local model (Ollama
 ## How routing works
 Short description of the current router, and the classifier once T07 is done.
 
-## Dataset and evaluation
-(the dataset section I gave you earlier)
