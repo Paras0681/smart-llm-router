@@ -13,7 +13,23 @@ A FastAPI service that sends each prompt to a small or large local model (Ollama
 - Request log in PostgreSQL and `/stats`, `/health` endpoints
 
 ## Architecture:
-(mermaid diagram: client → FastAPI → rate limiter → router → cache → Ollama, plus Postgres log)
+```mermaid
+flowchart TD
+    C[Client] -->|POST /chat| RL{Rate limiter<br/>Redis counter}
+    RL -->|over limit| E429[429 + Retry-After]
+    RL -->|allowed| R[Router<br/>pick cheap or strong model]
+    R --> CA{Cache lookup<br/>Redis}
+    CA -->|HIT| RES[Response]
+    CA -->|MISS| O[Ollama<br/>chosen model]
+    O -->|model fails| F[Fallback model]
+    F -->|also fails| E502[502 error]
+    O -->|success| S[Store in cache]
+    F -->|success| RES
+    S --> RES
+    RES --> C
+    RES -.->|log every request| PG[(PostgreSQL<br/>request_log)]
+    PG -.-> ST[GET /stats]
+```
 
 ## Quickstart:
 1. Install Ollama, run `ollama pull qwen2.5-coder:1.5b` and `ollama pull qwen2.5-coder:7b`
