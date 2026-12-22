@@ -79,31 +79,23 @@ async def log_request(user, prompt, tier, model, cache_status, fallback, latency
 @app.post("/chat", dependencies=[Depends(rate_limit)])
 async def chat(body: ChatIn, request: Request):
     user = get_user(request)
-    if body.model:
-        tier, model, reason = "manual", [body.model], "model set by caller"
-    else:
-        tier, first, reason = choose(body.prompt)
-        models = fallback_chain(first)
-
-    key = cache.make_key(models[0], body.prompt)
+    key = cache.make_key(body.model or "auto", body.prompt)
     start = time.perf_counter()
 
-    if(out := await cache.get(key)):
+    if (out := await cache.get(key)):
         latency = round((time.perf_counter() - start) * 1000, 1)
         out.update(cache="HIT", latency_ms=latency)
-        await log_request(
-            user, 
-            body.prompt, 
-            out["tier"], 
-            out["model"], 
-            "HIT",
-            False, 
-            latency, 
-            200
-        )
+        await log_request(user, body.prompt, out["tier"], out["model"], "HIT", False, latency, 200)
         return out
 
+    if body.model:
+        tier, models, reason = "manual", [body.model], "model set by caller"
+    else:
+        tier, first, reason = await choose(body.prompt)
+        models = fallback_chain(first)
+
     errors = []
+
     for m in models:
         try:
             answer = await call_ollama(m, body.prompt)

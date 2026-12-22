@@ -24,7 +24,7 @@
 {"prompt": "What does the DISTINCT keyword do?", "label": "cheap", "domain": "sql", "source": "heldout", "split": "test"}
 {"prompt": "What is the difference between WHERE and HAVING?", "label": "cheap", "domain": "sql", "source": "heldout", "split": "test"}
 {"prompt": "Write a query that returns customers who placed orders in every month of 2024", "label": "strong", "domain": "sql", "source": "heldout", "split": "test"}
-{"prompt": "My query on three large tables takes 40 seconds. How can I make it faster?", "label": "strong", "domain": "sql", "source": "heldout", "split": "test"}
+{"prompt": "My query on three large tables takes 40 seconds. How can I make it faster?", "label": "strong", "domain": "sql", "source": "heldout", "split": "dev"}
 {"prompt": "How should I model a many-to-many relationship between students and courses with enrollment dates?", "label": "strong", "domain": "sql", "source": "heldout", "split": "dev"}
 {"prompt": "Find employees who earn more than the average salary of their department", "label": "strong", "domain": "sql", "source": "heldout", "split": "test"}
 {"prompt": "When should I use a materialized view instead of a regular view?", "label": "strong", "domain": "sql", "source": "heldout", "split": "dev"}
@@ -33,7 +33,7 @@
 {"prompt": "What is the syntax for a dictionary comprehension?", "label": "cheap", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "How do I read a text file line by line in Python?", "label": "cheap", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "What is the difference between a list and a tuple?", "label": "cheap", "domain": "python", "source": "new", "split": "test"}
-{"prompt": "How do I convert a string to an integer in Python?", "label": "cheap", "domain": "python", "source": "new", "split": "test"}
+{"prompt": "How do I convert a string to an integer in Python?", "label": "cheap", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "What does the pass keyword do?", "label": "cheap", "domain": "python", "source": "new", "split": "test"}
 {"prompt": "How can I check if a key exists in a dictionary?", "label": "cheap", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "What is a lambda function?", "label": "cheap", "domain": "python", "source": "new", "split": "dev"}
@@ -45,19 +45,19 @@
 {"prompt": "What does CORS stand for?", "label": "cheap", "domain": "backend", "source": "new", "split": "test"}
 {"prompt": "What is an environment variable?", "label": "cheap", "domain": "backend", "source": "new", "split": "test"}
 {"prompt": "How do I create a new git branch?", "label": "cheap", "domain": "backend", "source": "new", "split": "test"}
-{"prompt": "What is a Docker image?", "label": "cheap", "domain": "backend", "source": "new", "split": "test"}
+{"prompt": "What is a Docker image?", "label": "cheap", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "What is Redis used for?", "label": "cheap", "domain": "backend", "source": "new", "split": "test"}
 {"prompt": "What does API stand for?", "label": "cheap", "domain": "general", "source": "new", "split": "dev"}
 {"prompt": "What is open source software?", "label": "cheap", "domain": "general", "source": "new", "split": "dev"}
 {"prompt": "What is a compiler?", "label": "cheap", "domain": "general", "source": "new", "split": "dev"}
 {"prompt": "What does RAM stand for?", "label": "cheap", "domain": "general", "source": "new", "split": "dev"}
 {"prompt": "What is a variable in programming?", "label": "cheap", "domain": "general", "source": "new", "split": "dev"}
-{"prompt": "Convert 5 kilometers to miles.", "label": "cheap", "domain": "general", "source": "new", "split": "test"}
+{"prompt": "Convert 5 kilometers to miles.", "label": "cheap", "domain": "general", "source": "new", "split": "dev"}
 {"prompt": "Give me a one-line definition of machine learning.", "label": "cheap", "domain": "general", "source": "new", "split": "test"}
 {"prompt": "What is the difference between HTTP and HTTPS?", "label": "cheap", "domain": "general", "source": "new", "split": "test"}
 {"prompt": "Write a Python function that merges overlapping time intervals and returns the minimal set.", "label": "strong", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "My Flask app leaks memory after a few thousand requests. How do I track down the cause?", "label": "strong", "domain": "python", "source": "new", "split": "dev"}
-{"prompt": "Implement an LRU cache in Python without using functools, and tell me the time complexity of each operation.", "label": "strong", "domain": "python", "source": "new", "split": "test"}
+{"prompt": "Implement an LRU cache in Python without using functools, and tell me the time complexity of each operation.", "label": "strong", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "I have a 5 GB CSV that does not fit in memory. How should I process it to get per-user totals?", "label": "strong", "domain": "python", "source": "new", "split": "dev"}
 {"prompt": "Write an async scraper that fetches 1000 URLs with at most 20 concurrent requests and retries failures with backoff.", "label": "strong", "domain": "python", "source": "new", "split": "test"}
 {"prompt": "My unit tests pass locally but fail intermittently in CI. What could cause that and how do I narrow it down?", "label": "strong", "domain": "python", "source": "new", "split": "dev"}
@@ -71,7 +71,7 @@
 {"prompt": "How should I handle idempotency for a payment endpoint that clients may retry?", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "Users sometimes get logged out at random behind our load balancer. What could be happening and how do I confirm it?", "label": "strong", "domain": "backend", "source": "new", "split": "test"}
 {"prompt": "How do I make sure two workers never process the same job from a Redis queue, even if one crashes mid-task?", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
-{"prompt": "Plan a caching strategy for a product catalogue where prices change every few minutes but descriptions rarely change.", "label": "strong", "domain": "backend", "source": "new", "split": "test"}
+{"prompt": "Plan a caching strategy for a product catalogue where prices change every few minutes but descriptions rarely change.", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "We are splitting a Django monolith into services. How do I decide the boundaries and migrate gradually?", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "A Celery worker keeps getting killed by the OOM killer in production. How do I find what is consuming the memory?", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "Plan an authentication system with short-lived access tokens, refresh tokens and the ability to revoke a stolen session.", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
@@ -91,7 +91,7 @@
 {"prompt": "What does chmod 755 do?", "label": "cheap", "domain": "devops", "source": "new", "split": "test"}
 {"prompt": "What is a Kubernetes pod?", "label": "cheap", "domain": "devops", "source": "new", "split": "dev"}
 {"prompt": "How do I see which process is using port 8080?", "label": "cheap", "domain": "devops", "source": "new", "split": "dev"}
-{"prompt": "What is CI/CD?", "label": "cheap", "domain": "devops", "source": "new", "split": "test"}
+{"prompt": "What is CI/CD?", "label": "cheap", "domain": "devops", "source": "new", "split": "dev"}
 {"prompt": "What is Big O notation?", "label": "cheap", "domain": "algorithms", "source": "new", "split": "dev"}
 {"prompt": "What is the difference between a stack and a queue?", "label": "cheap", "domain": "algorithms", "source": "new", "split": "dev"}
 {"prompt": "What is a hash map?", "label": "cheap", "domain": "algorithms", "source": "new", "split": "dev"}
@@ -109,10 +109,10 @@
 {"prompt": "What does the HTTP header Content-Type do?", "label": "cheap", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "What is an ORM?", "label": "cheap", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "How do I generate a random number in Python?", "label": "cheap", "domain": "python", "source": "new", "split": "test"}
-{"prompt": "What is a webhook?", "label": "cheap", "domain": "backend", "source": "new", "split": "test"}
-{"prompt": "My React component re-renders on every keystroke and the page feels sluggish. How do I find and fix the cause?", "label": "strong", "domain": "frontend", "source": "new", "split": "test"}
+{"prompt": "What is a webhook?", "label": "cheap", "domain": "backend", "source": "new", "split": "dev"}
+{"prompt": "My React component re-renders on every keystroke and the page feels sluggish. How do I find and fix the cause?", "label": "strong", "domain": "frontend", "source": "new", "split": "dev"}
 {"prompt": "Build a debounced search box in React that cancels stale requests and handles errors.", "label": "strong", "domain": "frontend", "source": "new", "split": "test"}
-{"prompt": "How should I structure state management for a large React app with deeply nested forms?", "label": "strong", "domain": "frontend", "source": "new", "split": "test"}
+{"prompt": "How should I structure state management for a large React app with deeply nested forms?", "label": "strong", "domain": "frontend", "source": "new", "split": "dev"}
 {"prompt": "A user reports the page is blank only in Safari. How do I track down the cause?", "label": "strong", "domain": "frontend", "source": "new", "split": "test"}
 {"prompt": "Plan how to migrate a jQuery codebase to a modern framework without freezing feature work.", "label": "strong", "domain": "frontend", "source": "new", "split": "dev"}
 {"prompt": "Our Docker image is 2 GB and takes ten minutes to build. How can I shrink it and speed up builds?", "label": "strong", "domain": "devops", "source": "new", "split": "test"}
@@ -138,3 +138,43 @@
 {"prompt": "Walk me through making a monolithic Flask app handle 10x more traffic on the same budget.", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
 {"prompt": "Write a retry helper with exponential backoff and jitter that works for both sync and async functions.", "label": "strong", "domain": "python", "source": "new", "split": "test"}
 {"prompt": "How should I version a public REST API so I can change response formats without breaking existing clients?", "label": "strong", "domain": "backend", "source": "new", "split": "dev"}
+{"prompt": "How do I stop a Django signal firing twice?", "label": "strong", "domain": "python", "source": "breaker", "split": "dev"}
+{"prompt": "My async code deadlocks occasionally. Where do I look?", "label": "strong", "domain": "python", "source": "breaker", "split": "dev"}
+{"prompt": "How do I dedupe a billion records efficiently?", "label": "strong", "domain": "algorithms", "source": "breaker", "split": "test"}
+{"prompt": "Plan a safe rollout for a breaking API change.", "label": "strong", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "My Docker build cache never gets reused. Fix?", "label": "strong", "domain": "devops", "source": "breaker", "split": "test"}
+{"prompt": "How should I shard a 2 TB Postgres table?", "label": "strong", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "Prevent double charges when payment webhooks retry.", "label": "strong", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "Migrate a monolith to services without downtime?", "label": "strong", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "My React app freezes on large lists. Fix?", "label": "strong", "domain": "frontend", "source": "breaker", "split": "dev"}
+{"prompt": "How do I find a memory leak in Node?", "label": "strong", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "Build an LRU cache with O(1) operations.", "label": "strong", "domain": "algorithms", "source": "breaker", "split": "dev"}
+{"prompt": "Handle 100k WebSocket connections on one server?", "label": "strong", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "Rate limit an API across multiple servers.", "label": "strong", "domain": "backend", "source": "breaker", "split": "dev"}
+{"prompt": "Zero-downtime schema change on a busy table?", "label": "strong", "domain": "backend", "source": "breaker", "split": "dev"}
+{"prompt": "Detect cycles in a dependency graph, then order tasks.", "label": "strong", "domain": "algorithms", "source": "breaker", "split": "dev"}
+{"prompt": "How do I make my CI pipeline faster?", "label": "strong", "domain": "devops", "source": "breaker", "split": "dev"}
+{"prompt": "Reduce model overfitting on a tiny dataset?", "label": "strong", "domain": "ml", "source": "breaker", "split": "dev"}
+{"prompt": "Debounce a search input with request cancellation.", "label": "strong", "domain": "frontend", "source": "breaker", "split": "test"}
+{"prompt": "Secure a JWT refresh flow against token theft.", "label": "strong", "domain": "security", "source": "breaker", "split": "test"}
+{"prompt": "Cron job runs twice on two servers. Fix?", "label": "strong", "domain": "devops", "source": "breaker", "split": "dev"}
+{"prompt": "I'm just starting to learn Python and following a tutorial that uses lists a lot, so could you tell me what the append method does?", "label": "cheap", "domain": "python", "source": "breaker", "split": "test"}
+{"prompt": "My manager mentioned that we should be using an API for this integration, but I've never worked with one. What does API stand for?", "label": "cheap", "domain": "general", "source": "breaker", "split": "test"}
+{"prompt": "I'm preparing for an interview tomorrow and keep seeing the term idempotent in job descriptions. Can you give me a short definition of it?", "label": "cheap", "domain": "general", "source": "breaker", "split": "dev"}
+{"prompt": "We just started using Git at work and I keep hearing about branches, so what exactly is a branch in simple terms?", "label": "cheap", "domain": "general", "source": "breaker", "split": "dev"}
+{"prompt": "I'm building my first website with HTML and a friend told me about CSS. Can you tell me what CSS is used for?", "label": "cheap", "domain": "frontend", "source": "breaker", "split": "test"}
+{"prompt": "Our team uses Docker for everything and I'm new here, so I wanted to ask what a Docker container actually is?", "label": "cheap", "domain": "devops", "source": "breaker", "split": "dev"}
+{"prompt": "I have a spreadsheet of customer names in a CSV file and want to open it in Python. What is the pandas function to read a CSV?", "label": "cheap", "domain": "ml", "source": "breaker", "split": "test"}
+{"prompt": "For a school project I need to define what a database is, so could you give me a one sentence definition I can use?", "label": "cheap", "domain": "general", "source": "breaker", "split": "dev"}
+{"prompt": "I was reading about web security and ran into the abbreviation HTTPS in the address bar. What does the S at the end stand for?", "label": "cheap", "domain": "security", "source": "breaker", "split": "dev"}
+{"prompt": "I'm about to deploy to a server and want to be sure there is room first. What Linux command shows the free disk space?", "label": "cheap", "domain": "devops", "source": "breaker", "split": "test"}
+{"prompt": "My teacher asked us to write a function that returns the square of a number in Python. What is the syntax for defining a function?", "label": "cheap", "domain": "python", "source": "breaker", "split": "test"}
+{"prompt": "I keep seeing error pages while browsing and I'm curious about the numbers that websites use for errors. What does status code 500 mean?", "label": "cheap", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "Our new intern is joining on Monday and asked me what Redis is. Can you give me a one line description I can pass along?", "label": "cheap", "domain": "backend", "source": "breaker", "split": "dev"}
+{"prompt": "I'm migrating my notes to a new laptop and need to copy a folder in the terminal. What is the command to copy a directory in Linux?", "label": "cheap", "domain": "devops", "source": "breaker", "split": "dev"}
+{"prompt": "While reading the Python docs I noticed the word immutable come up many times. What does it mean for a string to be immutable?", "label": "cheap", "domain": "python", "source": "breaker", "split": "test"}
+{"prompt": "I am setting up my first Kubernetes cluster and the guide mentions a namespace in the first step. What is a namespace?", "label": "cheap", "domain": "devops", "source": "breaker", "split": "test"}
+{"prompt": "We use JSON for almost everything at my company, but I never learned the syntax properly. How do I write an array in JSON?", "label": "cheap", "domain": "backend", "source": "breaker", "split": "test"}
+{"prompt": "I'm applying for Python roles and almost every job post mentions pytest. In one sentence, what is pytest used for?", "label": "cheap", "domain": "python", "source": "breaker", "split": "dev"}
+{"prompt": "I'm making a flyer for our meetup and need to convert some measurements. How many centimeters are in one inch?", "label": "cheap", "domain": "general", "source": "breaker", "split": "dev"}
+{"prompt": "A colleague sent me a message full of abbreviations and I'm too embarrassed to ask. What does the abbreviation CRUD stand for?", "label": "cheap", "domain": "backend", "source": "breaker", "split": "dev"}

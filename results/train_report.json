@@ -1,0 +1,53 @@
+{
+  "C": 100,
+  "threshold": 0.43000000000000005,
+  "cv_accuracy": 0.9666666666666667,
+  "cv_strong_recall": 0.9833333333333333,
+  "lodo": {
+    "algorithms": {
+      "n": 8,
+      "accuracy": 0.875,
+      "strong_recall": 1.0
+    },
+    "backend": {
+      "n": 22,
+      "accuracy": 1.0,
+      "strong_recall": 1.0
+    },
+    "devops": {
+      "n": 12,
+      "accuracy": 1.0,
+      "strong_recall": 1.0
+    },
+    "frontend": {
+      "n": 7,
+      "accuracy": 1.0,
+      "strong_recall": 1.0
+    },
+    "general": {
+      "n": 12,
+      "accuracy": 0.9166666666666666,
+      "strong_recall": 1.0
+    },
+    "ml": {
+      "n": 6,
+      "accuracy": 1.0,
+      "strong_recall": 1.0
+    },
+    "python": {
+      "n": 21,
+      "accuracy": 1.0,
+      "strong_recall": 1.0
+    },
+    "security": {
+      "n": 6,
+      "accuracy": 1.0,
+      "strong_recall": 1.0
+    },
+    "sql": {
+      "n": 26,
+      "accuracy": 0.8461538461538461,
+      "strong_recall": 0.9230769230769231
+    }
+  }
+}

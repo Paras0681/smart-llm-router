@@ -1,9 +1,9 @@
-"""Builds tests/data/prompts.jsonl (140 labeled prompts, many domains) with a fixed-seed split.
+"""Builds tests/data/prompts.jsonl (180 labeled prompts, many domains) with a fixed-seed split.
 
 Split rule (SEED = 42):
   * the 20 prompts from eval.ps1 were used to tune the original regex, so they go to dev only
-  * test (50) is drawn only from prompts the old router never saw (10 held-out + new prompts)
-  * balanced 25 cheap / 25 strong in test; dev is 45 / 45
+  * test (60) is drawn only from prompts the old router never saw (10 held-out + new prompts)
+  * balanced 30 cheap / 30 strong in test; dev is 60 / 60
 Never tune the router on split == "test".
 """
 import json, random
@@ -179,25 +179,71 @@ NEW = [
  ("How should I version a public REST API so I can change response formats without breaking existing clients?","strong","backend"),
 ]
 
+# Length breakers: short-but-hard (strong) and long-but-easy (cheap), so word count stops predicting the label.
+BREAKERS = [
+ ("How do I stop a Django signal firing twice?","strong","python"),
+ ("My async code deadlocks occasionally. Where do I look?","strong","python"),
+ ("How do I dedupe a billion records efficiently?","strong","algorithms"),
+ ("Plan a safe rollout for a breaking API change.","strong","backend"),
+ ("My Docker build cache never gets reused. Fix?","strong","devops"),
+ ("How should I shard a 2 TB Postgres table?","strong","backend"),
+ ("Prevent double charges when payment webhooks retry.","strong","backend"),
+ ("Migrate a monolith to services without downtime?","strong","backend"),
+ ("My React app freezes on large lists. Fix?","strong","frontend"),
+ ("How do I find a memory leak in Node?","strong","backend"),
+ ("Build an LRU cache with O(1) operations.","strong","algorithms"),
+ ("Handle 100k WebSocket connections on one server?","strong","backend"),
+ ("Rate limit an API across multiple servers.","strong","backend"),
+ ("Zero-downtime schema change on a busy table?","strong","backend"),
+ ("Detect cycles in a dependency graph, then order tasks.","strong","algorithms"),
+ ("How do I make my CI pipeline faster?","strong","devops"),
+ ("Reduce model overfitting on a tiny dataset?","strong","ml"),
+ ("Debounce a search input with request cancellation.","strong","frontend"),
+ ("Secure a JWT refresh flow against token theft.","strong","security"),
+ ("Cron job runs twice on two servers. Fix?","strong","devops"),
+ ("I'm just starting to learn Python and following a tutorial that uses lists a lot, so could you tell me what the append method does?","cheap","python"),
+ ("My manager mentioned that we should be using an API for this integration, but I've never worked with one. What does API stand for?","cheap","general"),
+ ("I'm preparing for an interview tomorrow and keep seeing the term idempotent in job descriptions. Can you give me a short definition of it?","cheap","general"),
+ ("We just started using Git at work and I keep hearing about branches, so what exactly is a branch in simple terms?","cheap","general"),
+ ("I'm building my first website with HTML and a friend told me about CSS. Can you tell me what CSS is used for?","cheap","frontend"),
+ ("Our team uses Docker for everything and I'm new here, so I wanted to ask what a Docker container actually is?","cheap","devops"),
+ ("I have a spreadsheet of customer names in a CSV file and want to open it in Python. What is the pandas function to read a CSV?","cheap","ml"),
+ ("For a school project I need to define what a database is, so could you give me a one sentence definition I can use?","cheap","general"),
+ ("I was reading about web security and ran into the abbreviation HTTPS in the address bar. What does the S at the end stand for?","cheap","security"),
+ ("I'm about to deploy to a server and want to be sure there is room first. What Linux command shows the free disk space?","cheap","devops"),
+ ("My teacher asked us to write a function that returns the square of a number in Python. What is the syntax for defining a function?","cheap","python"),
+ ("I keep seeing error pages while browsing and I'm curious about the numbers that websites use for errors. What does status code 500 mean?","cheap","backend"),
+ ("Our new intern is joining on Monday and asked me what Redis is. Can you give me a one line description I can pass along?","cheap","backend"),
+ ("I'm migrating my notes to a new laptop and need to copy a folder in the terminal. What is the command to copy a directory in Linux?","cheap","devops"),
+ ("While reading the Python docs I noticed the word immutable come up many times. What does it mean for a string to be immutable?","cheap","python"),
+ ("I am setting up my first Kubernetes cluster and the guide mentions a namespace in the first step. What is a namespace?","cheap","devops"),
+ ("We use JSON for almost everything at my company, but I never learned the syntax properly. How do I write an array in JSON?","cheap","backend"),
+ ("I'm applying for Python roles and almost every job post mentions pytest. In one sentence, what is pytest used for?","cheap","python"),
+ ("I'm making a flyer for our meetup and need to convert some measurements. How many centimeters are in one inch?","cheap","general"),
+ ("A colleague sent me a message full of abbreviations and I'm too embarrassed to ask. What does the abbreviation CRUD stand for?","cheap","backend"),
+]
+
 def main():
     rng = random.Random(SEED)
-    rows = [dict(prompt=p, label=l, domain=d, source="original") for p,l,d in ORIGINAL]
-    pool = ([dict(prompt=p, label=l, domain=d, source="heldout") for p,l,d in HELDOUT] +
-            [dict(prompt=p, label=l, domain=d, source="new") for p,l,d in NEW])
-    for r in rows: r["split"] = "dev"          # tuned-on prompts stay in dev
-    test = []
-    for label in ("cheap", "strong"):
-        group = [r for r in pool if r["label"] == label]
-        rng.shuffle(group)
-        for i, r in enumerate(group):
-            r["split"] = "test" if i < 25 else "dev"
-    rows += pool
+    rows = [dict(prompt=p, label=l, domain=d, source="original", split="dev") for p, l, d in ORIGINAL]
+    normal = [dict(prompt=p, label=l, domain=d, source=src) for src, lst in (("heldout", HELDOUT), ("new", NEW)) for p, l, d in lst]
+    breakers = [dict(prompt=p, label=l, domain=d, source="breaker") for p, l, d in BREAKERS]
+    # test: 30 cheap + 30 strong, of which 10 per label are length breakers (stratified)
+    for pool, n_test in ((normal, 20), (breakers, 10)):
+        for label in ("cheap", "strong"):
+            group = [r for r in pool if r["label"] == label]
+            rng.shuffle(group)
+            for i, r in enumerate(group):
+                r["split"] = "test" if i < n_test else "dev"
+    rows += normal + breakers
     assert len({r["prompt"] for r in rows}) == len(rows), "duplicate prompts"
     out = Path(__file__).resolve().parent.parent / "tests" / "data" / "prompts.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as f:
-        for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"wrote {len(rows)} prompts to {out}")
+
 
 if __name__ == "__main__":
     main()
