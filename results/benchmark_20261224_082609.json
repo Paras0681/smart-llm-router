@@ -1,0 +1,47 @@
+{
+  "n": 10,
+  "seed": 42,
+  "strong_share": 0.6,
+  "results": [
+    {
+      "pass": "always-strong",
+      "n": 10,
+      "errors": 0,
+      "mean_ms": 6129.3,
+      "p50_ms": 5908.2,
+      "p95_ms": 9707.8,
+      "cheap_share": null,
+      "hit_rate": 0.0
+    },
+    {
+      "pass": "always-cheap",
+      "n": 10,
+      "errors": 0,
+      "mean_ms": 1461.8,
+      "p50_ms": 1391.7,
+      "p95_ms": 3345.1,
+      "cheap_share": null,
+      "hit_rate": 0.0
+    },
+    {
+      "pass": "router",
+      "n": 10,
+      "errors": 0,
+      "mean_ms": 5729.4,
+      "p50_ms": 4623.4,
+      "p95_ms": 14257.1,
+      "cheap_share": 0.4,
+      "hit_rate": 0.0
+    },
+    {
+      "pass": "router-repeat",
+      "n": 10,
+      "errors": 0,
+      "mean_ms": 3.0,
+      "p50_ms": 3.0,
+      "p95_ms": 3.6,
+      "cheap_share": 0.4,
+      "hit_rate": 1.0
+    }
+  ]
+}
